@@ -1,0 +1,244 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Satisfy&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ─── Theme Variables ─── */
+:root {
+  --bg: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f4f4f5;
+  --border: #000000;
+  --border-subtle: #e4e4e7;
+  --text-primary: #000000;
+  --text-secondary: #52525b;
+  --text-muted: #a1a1aa;
+  --accent: #000000;
+  --accent-text: #ffffff;
+  --badge-bg: #f4f4f5;
+  --badge-text: #3f3f46;
+  --gradient-from: #f8f9fa;
+  --gradient-to: #ffffff;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  --hero-pattern: radial-gradient(circle at 20% 50%, rgba(0, 0, 0, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(0, 0, 0, 0.02) 0%, transparent 40%);
+}
+
+[data-theme="dark"] {
+  --bg: #0f1117;
+  --bg-secondary: #1a1d2e;
+  --bg-card: #1e2235;
+  --bg-card-hover: #252840;
+  --border: #ffffff;
+  --border-subtle: #2d3154;
+  --text-primary: #ffffff;
+  --text-secondary: #a8b3cf;
+  --text-muted: #6b7597;
+  --accent: #ffffff;
+  --accent-text: #0f1117;
+  --badge-bg: #1e2235;
+  --badge-text: #a8b3cf;
+  --gradient-from: #0f1117;
+  --gradient-to: #1a1d2e;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --hero-pattern: radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.06) 0%, transparent 40%);
+}
+
+/* ─── Base ─── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Space Grotesk', sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  margin: 0;
+}
+
+/* ─── Theme-aware Utilities ─── */
+.theme-bg {
+  background-color: var(--bg);
+}
+
+.theme-bg-sec {
+  background-color: var(--bg-secondary);
+}
+
+.theme-bg-card {
+  background-color: var(--bg-card);
+}
+
+.theme-border {
+  border-color: var(--border);
+}
+
+.theme-border-s {
+  border-color: var(--border-subtle);
+}
+
+.theme-text {
+  color: var(--text-primary);
+}
+
+.theme-text-sec {
+  color: var(--text-secondary);
+}
+
+.theme-text-muted {
+  color: var(--text-muted);
+}
+
+/* ─── Card ─── */
+.theme-card {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.theme-card:hover {
+  background-color: var(--bg-card-hover);
+  box-shadow: var(--shadow);
+}
+
+/* ─── Input ─── */
+.theme-input {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border);
+  color: var(--text-primary);
+  outline: none;
+  transition: box-shadow 0.2s;
+}
+
+.theme-input::placeholder {
+  color: var(--text-muted);
+}
+
+.theme-input:focus {
+  box-shadow: 0 0 0 3px rgba(128, 128, 128, 0.15);
+}
+
+/* ─── Button Primary ─── */
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-text);
+  border: 2px solid var(--accent);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.btn-primary:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+/* ─── Button Outline ─── */
+.btn-outline {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 2px solid var(--border);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.btn-outline:hover {
+  background-color: var(--bg-card-hover);
+  transform: translateY(-1px);
+}
+
+/* ─── Badge ─── */
+.theme-badge {
+  background-color: var(--badge-bg);
+  color: var(--badge-text);
+  border: 1px solid var(--border-subtle);
+}
+
+/* ─── Nav ─── */
+.theme-nav {
+  background-color: var(--bg);
+  border-bottom: 1.5px solid var(--border-subtle);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background-color: color-mix(in srgb, var(--bg) 80%, transparent);
+}
+
+/* ─── Hero gradient bg ─── */
+.hero-gradient {
+  background: var(--hero-pattern), linear-gradient(160deg, var(--gradient-from) 0%, var(--gradient-to) 100%);
+}
+
+/* ─── Gradient text ─── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Feature icon wrapper ─── */
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+/* ─── Stat number ─── */
+.stat-number {
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+/* ─── Plan card active ─── */
+.plan-active {
+  background-color: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ─── Transition everything ─── */
+.theme-transition {
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+/* ─── Check list ─── */
+.check-item::before {
+  content: '✓';
+  display: inline-block;
+  margin-right: 8px;
+  font-weight: 900;
+}
